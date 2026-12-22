@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEUK! coverband</title>
+<meta name="claude:search" content="Website van LEUK!, een vrolijke coverband met vier muzikanten die speelt op bruiloften, feesten, in het café en op open dagen. Bezoekers lezen over de band, zoeken in het repertoire naar hun favoriete artiest en sturen een boekingsaanvraag die direct bij de band binnenkomt, waarna een feestelijk bevestigingsscherm met confetti verschijnt. Kleurrijk, speels ontwerp in de felle kleuren van het bandlogo: geel, blauw, roze, oranje en groen.">
+<meta name="description" content="LEUK! is de coverband voor je bruiloft, feest, café-avond of open dag. Meerstemmige zang, een breed repertoire en veel plezier. Boek ons!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --geel:#ffd600;--blauw:#16a6e6;--roze:#e6007e;--oranje:#f58220;--groen:#3db54a;--zwart:#111;
+  --bg:light-dark(#fff,#151515);--ink:light-dark(#111,#f4f4f4);--soft:light-dark(#f4f4f4,#222);
+  --rand:3px solid var(--zwart);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-weight:900;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(34px,5.5vw,52px)}
+h3{font-size:22px}
+p{margin:0 0 1em;max-width:62ch}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+:focus-visible{outline:3px solid var(--roze);outline-offset:3px}
+
+/* knoppen */
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:52px;padding:0 26px;border:var(--rand);border-radius:999px;background:var(--roze);color:#fff;font:700 18px Rubik,sans-serif;text-decoration:none;cursor:pointer;box-shadow:5px 5px 0 var(--zwart);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px) rotate(-1.5deg);box-shadow:7px 7px 0 var(--zwart)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--zwart)}
+.btn.wit{background:#fff;color:var(--zwart)}
+.btn.geel{background:var(--geel);color:var(--zwart)}
+
+/* navigatie */
+nav{position:sticky;top:0;z-index:20;background:var(--zwart);color:#fff;border-bottom:5px solid var(--geel)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)}
+nav .logo img{height:50px;width:auto}
+nav .links{display:flex;gap:4px;margin-left:auto}
+nav .links a{flex:none;padding:10px 12px;border-radius:999px;text-decoration:none;font-weight:700}
+nav .links a:hover{background:#fff;color:var(--zwart)}
+nav .btn{min-height:44px;padding:0 18px;font-size:16px;box-shadow:3px 3px 0 var(--geel);border-color:#fff}
+@media(max-width:860px){
+  nav .wrap{flex-wrap:wrap;gap:8px 16px}
+  nav .links{order:3;width:100%;margin:0 -8px}
+  nav .btn{margin-left:auto}
+}
+
+/* hero */
+.hero{background:var(--geel);color:var(--zwart);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(44px,7.4vw,92px);line-height:.95;margin-bottom:.3em}
+.hero h1 span{display:block}
+.hero .lead{font-size:clamp(18px,2vw,22px);font-weight:500}
+.hero .acties{display:flex;flex-wrap:wrap;gap:16px;margin-top:28px}
+.foto{position:relative;transform:rotate(2.5deg)}
+.foto img{border:6px solid var(--zwart);border-radius:22px;width:100%;aspect-ratio:4/3;object-fit:cover;box-shadow:16px 16px 0 var(--roze)}
+.sticker{position:absolute;display:grid;place-items:center;text-align:center;border:var(--rand);border-radius:50%;font-weight:900;line-height:1.05;color:#fff;animation:wiebel 3.2s ease-in-out infinite}
+.foto .s1{width:clamp(110px,15vw,150px);aspect-ratio:1;left:-28px;bottom:-30px;background:var(--blauw);font-size:clamp(16px,1.8vw,21px);transform:rotate(-12deg)}
+.foto .s2{width:clamp(90px,11vw,116px);aspect-ratio:1;right:-14px;top:-30px;background:var(--groen);font-size:clamp(14px,1.5vw,17px);transform:rotate(10deg);animation-delay:-1.4s}
+@keyframes wiebel{50%{rotate:6deg}}
+.balk{display:flex;height:16px}
+.balk i{flex:1}
+@media(max-width:760px){
+  .hero .wrap{grid-template-columns:1fr}
+  .foto{margin:10px 18px 30px 10px}
+}
+
+/* lopende band */
+.marquee{background:var(--zwart);color:#fff;overflow:hidden;white-space:nowrap;padding:16px 0;font-weight:900;font-size:clamp(20px,2.6vw,30px)}
+.marquee div{display:inline-flex;gap:28px;animation:loop 30s linear infinite}
+.marquee b:nth-child(5n+1){color:var(--geel)}.marquee b:nth-child(5n+2){color:var(--blauw)}.marquee b:nth-child(5n+3){color:var(--roze)}.marquee b:nth-child(5n+4){color:var(--oranje)}.marquee b:nth-child(5n){color:var(--groen)}
+@keyframes loop{to{transform:translateX(-50%)}}
+
+/* gelegenheden */
+.kaarten{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px;margin-top:32px}
+.kaart{border:var(--rand);border-radius:22px;padding:26px 24px;color:var(--zwart);box-shadow:7px 7px 0 var(--zwart);transition:transform .2s}
+.kaart:nth-child(odd):hover{transform:rotate(-2deg) scale(1.02)}
+.kaart:nth-child(even):hover{transform:rotate(2deg) scale(1.02)}
+.kaart svg{width:64px;height:64px;margin-bottom:14px}
+.kaart p{margin:0}
+.kaart.wit{color:#fff}
+
+/* over ons */
+.over{background:var(--blauw);color:#fff}
+.over .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.over .foto{transform:rotate(-2deg)}
+.over .foto img{box-shadow:-14px 14px 0 var(--geel);aspect-ratio:4/3}
+.over strong{background:var(--zwart);padding:0 6px;border-radius:4px}
+.cijfers{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.cijfers div{background:#fff;color:var(--zwart);border:var(--rand);border-radius:18px;padding:12px 18px;font-weight:700}
+.cijfers b{display:block;font-size:36px;font-weight:900;line-height:1;color:var(--roze)}
+@media(max-width:760px){.over .wrap{grid-template-columns:1fr}.over .foto{order:-1;margin:0 14px 10px 20px}}
+
+/* de band */
+.leden{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:26px 20px;margin-top:34px}
+.lid{text-align:center}
+.lid .pf{position:relative;border:var(--rand);border-radius:50% 50% 24px 24px;overflow:hidden;aspect-ratio:1;box-shadow:8px 8px 0 var(--k);transition:transform .25s}
+.lid:nth-child(odd) .pf{rotate:-2deg}.lid:nth-child(even) .pf{rotate:2deg}
+.lid:hover .pf{transform:translateY(-6px) rotate(-3deg)}
+.lid img{width:100%;height:100%!important;object-fit:cover}
+.lid h3{margin:20px 0 4px;font-size:clamp(22px,3vw,28px)}
+.lid span{display:inline-block;background:var(--k);color:#fff;border:2px solid var(--zwart);border-radius:999px;padding:3px 14px;font-weight:700;font-size:15px}
+
+/* repertoire */
+.rep{background:var(--roze);color:#fff}
+.rep .top{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:end;justify-content:space-between}
+.zoek{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.zoek label{font-weight:700;width:100%}
+.zoek input{font:500 16px Rubik,sans-serif;min-height:52px;padding:0 20px;border:var(--rand);border-radius:999px;width:min(320px,100%);background:#fff;color:var(--zwart)}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;list-style:none;padding:0}
+.chips li{border:3px solid var(--zwart);border-radius:999px;padding:8px 18px;font-weight:700;background:#fff;color:var(--zwart);transition:transform .2s,opacity .2s,background .2s}
+.chips li:nth-child(5n+1){rotate:-1.5deg}.chips li:nth-child(5n+3){rotate:1.5deg}
+.chips li.dim{opacity:.28}
+.chips li.hit{background:var(--geel);transform:scale(1.15) rotate(-3deg);box-shadow:4px 4px 0 var(--zwart)}
+.melding{min-height:1.6em;font-weight:700;margin-top:18px;font-size:19px}
+
+/* quotes */
+.quotes{background:var(--soft)}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:30px 24px;margin-top:34px}
+blockquote{margin:0;position:relative;background:var(--k);color:var(--zwart);border:var(--rand);border-radius:24px;padding:26px 24px 28px;font-size:21px;font-weight:700;line-height:1.3}
+blockquote::after{content:"";position:absolute;left:34px;bottom:-22px;width:30px;height:22px;background:var(--k);border:var(--rand);border-top:0;clip-path:polygon(0 0,100% 0,0 100%);border-right:0}
+blockquote.wit{color:#fff}
+.bn{margin-top:46px;font-size:19px}
+
+/* video */
+.video{background:var(--zwart);color:#fff}
+.video .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.tv{display:block;position:relative;border:6px solid #fff;border-radius:26px;overflow:hidden;aspect-ratio:16/10;text-decoration:none;box-shadow:14px 14px 0 var(--oranje)}
+.tv img{width:100%;height:100%;object-fit:cover;filter:saturate(1.15)}
+.tv .play{position:absolute;inset:0;margin:auto;width:110px;height:110px;border-radius:50%;background:var(--roze);border:5px solid #fff;display:grid;place-items:center;transition:transform .2s}
+.tv:hover .play{transform:scale(1.12) rotate(-8deg)}
+.tv .play svg{width:44px;margin-left:8px}
+.socials{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
+@media(max-width:760px){.video .wrap{grid-template-columns:1fr}}
+
+/* boeken */
+.boek{background:var(--groen);color:var(--zwart)}
+.boek .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.contact{display:grid;gap:14px;margin-top:24px}
+.contact a,.contact div{display:flex;align-items:center;gap:14px;background:#fff;border:var(--rand);border-radius:18px;padding:14px 18px;font-weight:700;text-decoration:none;font-size:18px;overflow-wrap:anywhere}
+.contact svg{width:30px;height:30px;flex:none}
+form{background:#fff;border:var(--rand);border-radius:26px;padding:clamp(20px,3vw,34px);box-shadow:10px 10px 0 var(--zwart);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+form .vol{grid-column:1/-1}
+form label{display:block;font-weight:700;margin-bottom:6px}
+form input,form textarea,form select{width:100%;font:16px Rubik,sans-serif;min-height:48px;padding:10px 14px;border:3px solid var(--zwart);border-radius:14px;background:#fff;color:var(--zwart)}
+form textarea{min-height:110px;resize:vertical}
+.soort{display:flex;flex-wrap:wrap;gap:10px;border:0;padding:0;margin:0}
+.soort legend{font-weight:700;margin-bottom:8px;padding:0}
+.soort label{margin:0}
+.soort input{position:absolute;opacity:0;width:1px;height:1px}
+.soort span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:3px solid var(--zwart);border-radius:999px;cursor:pointer;font-weight:700;background:#fff;transition:background .15s,transform .15s}
+.soort input:checked+span{background:var(--geel);transform:rotate(-3deg);box-shadow:3px 3px 0 var(--zwart)}
+.soort input:focus-visible+span{outline:3px solid var(--roze);outline-offset:2px}
+.klaar{grid-column:1/-1;background:var(--geel);border:var(--rand);border-radius:18px;padding:18px 20px;font-weight:500}
+[hidden]{display:none!important}
+@media(max-width:860px){.boek .wrap{grid-template-columns:1fr}}
+@media(max-width:520px){form{grid-template-columns:1fr}}
+
+/* bevestigingsscherm */
+dialog{border:0;padding:0;background:none;max-width:min(620px,calc(100% - 28px));width:100%;max-height:calc(100% - 28px);overflow:visible;color:var(--zwart)}
+dialog::backdrop{background:rgba(17,17,17,.82)}
+dialog[open] .kaartje{animation:plop .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes plop{from{transform:scale(.4) rotate(-12deg);opacity:0}}
+.kaartje{position:relative;background:var(--geel);border:4px solid var(--zwart);border-radius:30px;padding:clamp(24px,5vw,40px);box-shadow:12px 12px 0 var(--roze);max-height:calc(100dvh - 40px);overflow:auto;text-align:center}
+.kaartje .lg{width:clamp(80px,18vw,120px);margin:0 auto 10px;animation:dans 1s ease-in-out infinite}
+@keyframes dans{25%{transform:rotate(-8deg) translateY(-6px)}75%{transform:rotate(8deg) translateY(-6px)}}
+.kaartje h2{font-size:clamp(34px,7vw,52px);margin-bottom:.2em}
+.kaartje .sub{font-size:19px;font-weight:500;margin:0 auto 22px}
+.ticket{background:#fff;border:3px solid var(--zwart);border-radius:20px;text-align:left;margin:0 0 22px;overflow:hidden;rotate:-1.5deg}
+.ticket h3{margin:0;background:var(--zwart);color:#fff;padding:10px 18px;font-size:18px}
+.ticket dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0;padding:14px 18px}
+.ticket dt{font-weight:700}.ticket dd{margin:0;overflow-wrap:anywhere}
+.zo{margin:26px 0 12px}
+.stappen{list-style:none;padding:0;margin:0;display:grid;gap:10px;text-align:left}
+.stappen li{display:flex;gap:14px;align-items:center;background:#fff;border:3px solid var(--zwart);border-radius:16px;padding:10px 14px;font-weight:500}
+.stappen b.nr{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:3px solid var(--zwart);color:#fff;font-weight:900}
+.kaartje .acties{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.kaartje .klein{font-size:15px;margin:16px auto 0}
+.sluit{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:3px solid var(--zwart);background:#fff;font:900 22px Rubik,sans-serif;cursor:pointer}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:100;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:12px;height:18px;border:2px solid var(--zwart);animation:val linear forwards}
+@keyframes val{to{transform:translateY(110vh) rotate(720deg)}}
+
+footer{background:var(--zwart);color:#fff;text-align:center}
+footer img{height:70px;width:auto;margin:0 auto 14px}
+footer p{margin:0 auto;max-width:none}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Hoofdmenu">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="LEUK! naar boven"><img src="img/logo.png" alt="LEUK! logo" width="71" height="50"></a>
+    <div class="links scroll">
+      <a href="#feesten">Feesten</a>
+      <a href="#over">Over ons</a>
+      <a href="#band">De band</a>
+      <a href="#repertoire">Repertoire</a>
+      <a href="#videos">Video's</a>
+    </div>
+    <a class="btn" href="#boeken">Boek ons!</a>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1><span>Leuke gasten</span><span>maken leuke</span><span>muziek!</span></h1>
+      <p class="lead">LEUK! is de coverband die van elk feest een feest maakt. Vier muzikanten, meerstemmige zang en een repertoire waar iedereen op meezingt. Van Bløf tot de Beatles, van Hazes tot Queen.</p>
+      <div class="acties">
+        <a class="btn" href="#boeken">Boek LEUK! voor je feest</a>
+        <a class="btn wit" href="#repertoire">Wat spelen we?</a>
+      </div>
+    </div>
+    <div class="foto">
+      <img src="img/band-live.jpg" alt="De vier bandleden van LEUK! dansen en spelen samen op het podium" width="1223" height="882">
+      <div class="sticker s1">Wij spelen<br>alles!</div>
+      <div class="sticker s2">Zing<br>mee!</div>
+    </div>
+  </div>
+</header>
+<div class="balk" aria-hidden="true"><i style="background:var(--blauw)"></i><i style="background:var(--oranje)"></i><i style="background:var(--roze)"></i><i style="background:var(--groen)"></i></div>
+
+<div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="band" id="feesten">
+  <div class="wrap">
+    <h2>Voor elk feest de juiste sfeer</h2>
+    <p>Groot of klein, binnen of buiten: wij zorgen dat de dansvloer vol staat en dat iedereen met een glimlach naar huis gaat.</p>
+    <div class="kaarten">
+      <div class="kaart" style="background:var(--geel)">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="38" r="14" fill="#fff"/><circle cx="40" cy="38" r="14"/><path d="M34 14l6-8 6 8-6 6z" fill="#e6007e"/></svg>
+        <h3>Bruiloften</h3>
+        <p>Van de openingsdans tot het laatste meezingnummer. Jullie mooiste dag verdient de leukste band.</p>
+      </div>
+      <div class="kaart wit" style="background:var(--roze)">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path d="M10 56l14-38 22 22z" fill="#ffd600"/><path d="M30 10l2 8M46 14l-4 6M54 26l-8 3" stroke="#fff"/></svg>
+        <h3>Feesten en partijen</h3>
+        <p>Verjaardag, jubileum of bedrijfsfeest: wij brengen de energie, jullie de dansschoenen.</p>
+      </div>
+      <div class="kaart wit" style="background:var(--blauw)">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path d="M16 14h28v38a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6z" fill="#ffd600"/><path d="M16 14h28v8H16z" fill="#fff"/><path d="M44 24h6a6 6 0 0 1 6 6v6a6 6 0 0 1-6 6h-6"/></svg>
+        <h3>Gezellig in het café</h3>
+        <p>Een avondje live muziek in je stamkroeg? Wij spelen er een onvergetelijke avond van.</p>
+      </div>
+      <div class="kaart" style="background:var(--oranje)">
+        <svg viewBox="0 0 64 64" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path d="M8 26l24-16 24 16" /><path d="M14 24v32h36V24" fill="#fff"/><path d="M26 56V40h12v16" fill="#3db54a"/></svg>
+        <h3>Open dagen</h3>
+        <p>Trek bezoekers naar binnen met vrolijke livemuziek die bij iedereen in de smaak valt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="over band" id="over">
+  <div class="wrap">
+    <div>
+      <h2>Over ons</h2>
+      <p>LEUK! is een coverband die bekend staat om het creëren van een <strong>geweldige sfeer</strong> op feesten en evenementen. Onze passie voor muziek en <strong>meerstemmige zang</strong> zorgt ervoor dat elk optreden een feest wordt.</p>
+      <p>Met een breed repertoire en professionele muzikanten zorgen wij voor een onvergetelijke ervaring. Samen met ons publiek creëren we een energieke en vrolijke ambiance die iedereen doet dansen en genieten.</p>
+      <div class="cijfers">
+        <div><b>4</b>muzikanten</div>
+        <div><b id="aantal">45</b>artiesten op de lijst</div>
+        <div><b>100%</b>plezier</div>
+      </div>
+    </div>
+    <div class="foto"><img src="img/band-selfie.jpg" alt="Selfie van de bandleden onder de lampen van een feestzaal" width="1296" height="972" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="band" id="band">
+  <div class="wrap">
+    <h2>Maak kennis met de band</h2>
+    <p>Vier vrienden die samen muziek maken en daar zichtbaar veel lol in hebben.</p>
+    <div class="leden" id="leden"></div>
+  </div>
+</section>
+
+<section class="rep band" id="repertoire">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h2>Ons repertoire</h2>
+        <p>Wij spelen muziek van onder andere deze artiesten. Staat jouw favoriet ertussen?</p>
+      </div>
+      <div class="zoek">
+        <label for="zoek">Zoek een artiest</label>
+        <input id="zoek" type="search" placeholder="Bijvoorbeeld Queen" autocomplete="off">
+        <button class="btn geel" id="shuffle" type="button">Verras me!</button>
+      </div>
+    </div>
+    <p class="melding" id="melding" aria-live="polite"></p>
+    <ul class="chips" id="chips"></ul>
+  </div>
+</section>
+
+<section class="quotes band" id="publiek">
+  <div class="wrap">
+    <h2>Gehoord tijdens optredens</h2>
+    <div class="qgrid" id="quotes"></div>
+    <p class="bn">Ook een aantal BN'ers gaf ons mooie complimenten. Bekijk ze op ons <a href="https://www.youtube.com/@leukband6974">YouTube-kanaal</a>.</p>
+  </div>
+</section>
+
+<section class="video band" id="videos">
+  <div class="wrap">
+    <div>
+      <h2>Zien is geloven!</h2>
+      <p>Benieuwd hoe LEUK! klinkt? Op ons YouTube-kanaal vind je filmpjes van optredens en de reacties van bekende Nederlanders. Volg ons ook op Instagram en Facebook voor de nieuwste foto's.</p>
+      <div class="socials">
+        <a class="btn" href="https://www.youtube.com/@leukband6974/videos">Bekijk onze video's</a>
+        <a class="btn wit" href="https://www.instagram.com/leuk.band/">Instagram</a>
+        <a class="btn wit" href="https://www.facebook.com/leukband">Facebook</a>
+      </div>
+    </div>
+    <a class="tv" href="https://www.youtube.com/@leukband6974/videos" aria-label="Bekijk video's van LEUK! op YouTube">
+      <img src="img/band-live.jpg" alt="" loading="lazy">
+      <span class="play"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M2 2l36 21L2 44z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/></svg></span>
+    </a>
+  </div>
+</section>
+
+<section class="boek band" id="boeken">
+  <div class="wrap">
+    <div>
+      <h2>Boek LEUK! voor jouw feest</h2>
+      <p>Vertel ons wat je viert, wanneer en waar. We nemen snel contact met je op. Liever even bellen? Dat kan natuurlijk ook!</p>
+      <div class="contact">
+        <a href="mailto:info@leuk-band.nl"><svg viewBox="0 0 32 32" fill="#ffd600" stroke="#111" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="3"/><path d="M3 9l13 9 13-9" fill="none"/></svg>info@leuk-band.nl</a>
+        <a href="tel:+31628238756"><svg viewBox="0 0 32 32" fill="#16a6e6" stroke="#111" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="14" height="26" rx="3"/><path d="M14 24h4"/></svg>06-28238756</a>
+        <a href="tel:+31610052083"><svg viewBox="0 0 32 32" fill="#e6007e" stroke="#111" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="14" height="26" rx="3"/><path d="M14 24h4"/></svg>06-10052083</a>
+      </div>
+    </div>
+
+    <form id="boekform" novalidate>
+      <fieldset class="soort vol">
+        <legend>Wat vier je?</legend>
+        <label><input type="radio" name="soort" id="s-bruiloft" value="Bruiloft" checked><span>Bruiloft</span></label>
+        <label><input type="radio" name="soort" id="s-feest" value="Feest of partij"><span>Feest of partij</span></label>
+        <label><input type="radio" name="soort" id="s-cafe" value="Café-optreden"><span>Café</span></label>
+        <label><input type="radio" name="soort" id="s-open" value="Open dag"><span>Open dag</span></label>
+        <label><input type="radio" name="soort" id="s-anders" value="Iets anders"><span>Iets anders</span></label>
+      </fieldset>
+      <div><label for="naam">Je naam</label><input id="naam" name="naam" autocomplete="name" required></div>
+      <div><label for="email">E-mailadres</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+      <div><label for="tel">Telefoon</label><input id="tel" name="tel" type="tel" autocomplete="tel"></div>
+      <div><label for="datum">Datum van het feest</label><input id="datum" name="datum" type="date"></div>
+      <div class="vol"><label for="plaats">Locatie of plaats</label><input id="plaats" name="plaats"></div>
+      <div class="vol"><label for="bericht">Vertel ons meer</label><textarea id="bericht" name="bericht" placeholder="Hoeveel gasten, welke muziek vind je leuk, hoe laat begint het feest?"></textarea></div>
+      <input type="checkbox" name="botcheck" id="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+      <div class="vol"><button class="btn" id="verstuur" type="submit">Verstuur aanvraag</button></div>
+      <div class="klaar" id="klaar" hidden aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<dialog id="bedankt" aria-labelledby="bd-titel">
+  <div class="kaartje">
+    <button class="sluit" id="bd-sluit" type="button" aria-label="Sluiten">&times;</button>
+    <img class="lg" src="img/logo.png" alt="" width="120" height="85">
+    <h2 id="bd-titel">Hoera!</h2>
+    <p class="sub" id="bd-sub"></p>
+    <div class="ticket">
+      <h3>Jouw feest met LEUK!</h3>
+      <dl id="bd-ticket"></dl>
+    </div>
+    <div class="acties">
+      <a class="btn" id="bd-mail" href="mailto:info@leuk-band.nl">Verstuur mijn aanvraag</a>
+      <button class="btn wit" id="bd-terug" type="button">Terug naar de site</button>
+    </div>
+    <h3 class="zo">Zo gaat het verder</h3>
+    <ol class="stappen" id="bd-stappen"></ol>
+    <p class="klein">Lukt het niet? Mail dan naar <b>info@leuk-band.nl</b> of bel 06-28238756.</p>
+  </div>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+</dialog>
+
+<footer class="band">
+  <img src="img/logo.png" alt="LEUK!" width="99" height="70" loading="lazy">
+  <p>Leuke gasten maken leuke muziek &middot; info@leuk-band.nl &middot; leuk-band.nl</p>
+  <p>&copy; 2026 LEUK!</p>
+</footer>
+
+<script>
+{
+  // ================================================================
+  //  INSTELLING: aanvragen direct in de mailbox ontvangen
+  //  1. Ga naar web3forms.com en vul info@leuk-band.nl in.
+  //  2. Je krijgt een "Access Key" in die mailbox.
+  //  3. Plak die sleutel hieronder tussen de aanhalingstekens.
+  //  Leeg laten? Dan opent het formulier het mailprogramma van de bezoeker.
+  // ================================================================
+  const WEB3FORMS_KEY = '';
+
+  const kleuren = ['var(--geel)','var(--blauw)','var(--roze)','var(--oranje)','var(--groen)'];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  // Lopende band met gelegenheden
+  const woorden = ['Bruiloften','Feesten','Partijen','Café-avonden','Open dagen','Meezingers','Meerstemmig','Dansen!'];
+  const rij = woorden.map(w => `<b>${w}</b><span>&#9733;</span>`).join('');
+  document.getElementById('mq').innerHTML = rij + rij;
+
+  // Bandleden
+  const leden = [
+    {naam:'Marco', rol:'Zang en gitaar', foto:'marco.jpg', k:'var(--roze)'},
+    {naam:'Mark', rol:'Drums', foto:'mark.jpg', k:'var(--blauw)'},
+    {naam:'Jan-Hein', rol:'Basgitaar', foto:'jan-hein.jpg', k:'var(--oranje)'},
+    {naam:'Frans', rol:'Toetsen', foto:'frans.jpg', k:'var(--groen)'}
+  ];
+  document.getElementById('leden').innerHTML = leden.map(l => `
+    <div class="lid" style="--k:${l.k}">
+      <div class="pf"><img src="img/${l.foto}" alt="${esc(l.naam)}, ${esc(l.rol.toLowerCase())}" loading="lazy"></div>
+      <h3>${esc(l.naam)}</h3><span>${esc(l.rol)}</span>
+    </div>`).join('');
+
+  // Repertoire
+  const artiesten = ['Bløf','Bee Gees','Billy Joel','The Eagles','Elton John','Racoon','U2','Louis Armstrong','Dolly Parton & Kenny Rogers','Ed Sheeran','The Police','Culture Club','UB40','Maroon 5','Crowded House','Stealers Wheel','Eric Clapton','Robbie Williams','Guus Meeuwis','Robert Cray','Chris Isaak','Sting','Venice','Peter Tosh & Mick Jagger','Dr. Hook','The Rolling Stones','Harry Jekkers','Bob Marley','Dire Straits','Otis Redding','Elvis Presley','The Monkees','CCR','The Beatles','Douwe Bob','Queen','John Denver','Van Morrison','Fleetwood Mac','R.E.M.','André Hazes sr.','Bruce Springsteen','The Beach Boys','Neil Diamond'];
+  document.getElementById('aantal').textContent = artiesten.length;
+  const chips = document.getElementById('chips');
+  chips.innerHTML = artiesten.map(a => `<li>${esc(a)}</li>`).join('');
+  const items = [...chips.children];
+  const melding = document.getElementById('melding');
+  const zoek = document.getElementById('zoek');
+  const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ø/g,'o').toLowerCase();
+
+  function filter() {
+    const q = norm(zoek.value.trim());
+    let n = 0;
+    items.forEach(li => {
+      const hit = q && norm(li.textContent).includes(q);
+      li.classList.toggle('hit', !!hit);
+      li.classList.toggle('dim', !!q && !hit);
+      if (hit) n++;
+    });
+    melding.textContent = !q ? '' : n ? `Ja! Die spelen we. Zet je dansschoenen maar klaar.` : `Niet gevonden, maar vraag het ons gerust. Misschien kunnen we hem instuderen!`;
+  }
+  zoek.addEventListener('input', filter);
+
+  document.getElementById('shuffle').addEventListener('click', () => {
+    zoek.value = '';
+    const pick = [...items].sort(() => Math.random() - .5).slice(0, 5);
+    items.forEach(li => { li.classList.toggle('hit', pick.includes(li)); li.classList.toggle('dim', !pick.includes(li)); });
+    melding.textContent = 'Jouw mini-setlist: ' + pick.map(li => li.textContent).join(', ');
+  });
+
+  // Uitspraken van het publiek (van de oude site)
+  const quotes = ['Ja, maar jullie zijn echt leuk','Wat hebben jullie een gevarieerd repertoire','Je kunt ook zien dat jullie veel lol hebben met elkaar','Knap hoe jullie zo veel nummers meerstemmig doen'];
+  const qk = [['var(--geel)',''],['var(--blauw)','wit'],['var(--oranje)',''],['var(--roze)','wit']];
+  document.getElementById('quotes').innerHTML = quotes.map((q,i) => `<blockquote class="${qk[i][1]}" style="--k:${qk[i][0]}">&ldquo;${esc(q)}&rdquo;</blockquote>`).join('');
+
+  // Boekingsformulier: stuurt de aanvraag via Web3Forms naar info@leuk-band.nl,
+  // of maakt (zonder sleutel, of als dat mislukt) een kant-en-klare e-mail.
+  const form = document.getElementById('boekform');
+  const klaar = document.getElementById('klaar');
+  const knop = document.getElementById('verstuur');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (knop.disabled) return;
+    const f = new FormData(form);
+    const naam = (f.get('naam')||'').trim(), email = (f.get('email')||'').trim();
+    if (!naam || !email || !form.email.checkValidity()) {
+      klaar.hidden = false;
+      klaar.textContent = !naam ? 'Vul je naam in, dan weten we wie we blij mogen maken!' : 'Vul een geldig e-mailadres in, dan kunnen we je terugmailen.';
+      (naam ? form.email : form.naam).focus();
+      return;
+    }
+    const regels = [
+      `Soort feest: ${f.get('soort')}`,
+      `Naam: ${naam}`,
+      `E-mail: ${email}`,
+      `Telefoon: ${f.get('tel')||'-'}`,
+      `Datum: ${f.get('datum')||'-'}`,
+      `Locatie: ${f.get('plaats')||'-'}`,
+      '', f.get('bericht')||''
+    ];
+    const href = 'mailto:info@leuk-band.nl?subject=' + encodeURIComponent('Boekingsaanvraag: ' + f.get('soort')) + '&body=' + encodeURIComponent(regels.join('\n'));
+    klaar.hidden = true;
+    const gegevens = {naam, soort:f.get('soort'), datum:f.get('datum'), plaats:(f.get('plaats')||'').trim(), href};
+
+    let verzonden = false, mislukt = false;
+    if (WEB3FORMS_KEY) {
+      knop.disabled = true;
+      knop.textContent = 'Bezig met versturen...';
+      try {
+        const r = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject: `Nieuwe boekingsaanvraag: ${f.get('soort')} (${naam})`,
+            from_name: 'Website LEUK!',
+            botcheck: form.botcheck.checked,
+            'Soort feest': f.get('soort'),
+            name: naam,
+            email: email,
+            Telefoon: f.get('tel') || '-',
+            Datum: mooieDatum(f.get('datum')),
+            Locatie: f.get('plaats') || '-',
+            message: f.get('bericht') || '-'
+          })
+        });
+        const antwoord = await r.json().catch(() => ({}));
+        verzonden = r.ok && antwoord.success !== false;
+      } catch (err) { verzonden = false; }
+      mislukt = !verzonden;
+      knop.disabled = false;
+      knop.textContent = 'Verstuur aanvraag';
+    }
+    toonBedankt({...gegevens, verzonden, mislukt});
+    if (verzonden) form.reset();
+  });
+
+  // Bevestigingsscherm
+  const dlg = document.getElementById('bedankt');
+  const zinnen = {
+    'Bruiloft': 'Wat leuk dat jullie gaan trouwen! Wij zorgen dat jullie gasten nog jaren napraten over het feest.',
+    'Feest of partij': 'Feestje? Daar zijn wij voor gemaakt! Wij nemen de muziek mee, jullie de dansschoenen.',
+    'Café-optreden': 'Een avond live muziek in het café: dat wordt meezingen tot de laatste ronde!',
+    'Open dag': 'Met vrolijke livemuziek lopen de bezoekers vanzelf bij jullie binnen.',
+    'Iets anders': 'Iets bijzonders? Daar houden we van! We denken graag met je mee.'
+  };
+  const maanden = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+  const dagen = ['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
+  function mooieDatum(s) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+    if (!m) return 'Nog te bepalen';
+    const d = new Date(+m[1], +m[2] - 1, +m[3]);
+    return `${dagen[d.getDay()]} ${d.getDate()} ${maanden[d.getMonth()]} ${d.getFullYear()}`;
+  }
+  function confetti() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const box = document.getElementById('confetti');
+    box.innerHTML = Array.from({length: 90}, (_, i) => {
+      const k = kleuren[i % kleuren.length];
+      return `<i style="left:${Math.random()*100}%;background:${k};animation-duration:${2.2+Math.random()*2.5}s;animation-delay:${Math.random()*.8}s;border-radius:${i%3?'3px':'50%'}"></i>`;
+    }).join('');
+    setTimeout(() => box.innerHTML = '', 6000);
+  }
+  function toonBedankt(a) {
+    const voornaam = a.naam.split(/\s+/)[0];
+    document.getElementById('bd-titel').textContent = `Hoera, ${voornaam}!`;
+    document.getElementById('bd-sub').textContent = zinnen[a.soort] || zinnen['Iets anders'];
+    const rijen = [['Wat', a.soort], ['Wanneer', mooieDatum(a.datum)], ['Waar', a.plaats || 'Nog te bepalen'], ['Band', 'LEUK! (Marco, Mark, Jan-Hein en Frans)']];
+    document.getElementById('bd-ticket').innerHTML = rijen.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+    const artiest = artiesten[Math.floor(Math.random() * artiesten.length)];
+    const tip = `Kom alvast in de stemming: zet eens een nummer van ${artiest} op en oefen je beste dansmoves!`;
+    const stappen = a.verzonden ? [
+      'Je aanvraag is bij ons binnen. Je hoeft verder niets te doen!',
+      'Wij lezen je aanvraag en nemen zo snel mogelijk contact met je op.',
+      tip
+    ] : [
+      (a.mislukt ? 'Oeps, automatisch versturen lukte even niet. ' : '') + 'Druk op de roze knop en verstuur de mail die voor je klaarstaat. Pas dan komt je aanvraag bij ons binnen.',
+      'Wij lezen je aanvraag en nemen zo snel mogelijk contact met je op.',
+      tip
+    ];
+    const nrKleur = ['var(--roze)','var(--blauw)','var(--groen)'];
+    document.getElementById('bd-stappen').innerHTML = stappen.map((s, i) => `<li><b class="nr" style="background:${nrKleur[i]}">${i + 1}</b><span>${esc(s)}</span></li>`).join('');
+    const mail = document.getElementById('bd-mail');
+    mail.href = a.href;
+    mail.hidden = a.verzonden;
+    document.getElementById('bd-sub').textContent = (a.verzonden ? 'Je aanvraag is verstuurd! ' : '') + (zinnen[a.soort] || zinnen['Iets anders']);
+    dlg.showModal();
+    confetti();
+  }
+  const sluit = () => dlg.close();
+  document.getElementById('bd-sluit').addEventListener('click', sluit);
+  document.getElementById('bd-terug').addEventListener('click', sluit);
+  dlg.addEventListener('click', e => { if (e.target === dlg) sluit(); });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
