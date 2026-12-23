@@ -40,6 +40,8 @@ p{margin:0 0 1em;max-width:62ch}
 .btn.zwart{background:var(--zwart);color:#fff;box-shadow:5px 5px 0 var(--roze)}
 .btn.zwart:hover{box-shadow:7px 7px 0 var(--roze)}
 .btn svg{width:24px;height:24px;flex:none}
+#hoor .ico-pauze,#hoor.speelt .ico-speel{display:none}
+#hoor.speelt .ico-pauze{display:block}
 
 /* navigatie */
 nav{position:sticky;top:0;z-index:20;background:var(--zwart);color:#fff;border-bottom:5px solid var(--geel)}
@@ -222,7 +224,7 @@ footer p{margin:0 auto;max-width:none}
       <p class="lead">LEUK! is de coverband die van elk feest een feest maakt. Vier muzikanten, meerstemmige zang en een repertoire waar iedereen op meezingt. Van Bløf tot de Beatles, van Hazes tot Queen.</p>
       <div class="acties">
         <a class="btn" href="#boeken">Boek LEUK! voor je feest</a>
-        <button class="btn zwart" id="hoor" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Hoor ons spelen!</button>
+        <button class="btn zwart" id="hoor" type="button"><svg class="ico-speel" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><svg class="ico-pauze" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg><span id="hoor-tekst">Hoor ons spelen!</span></button>
         <a class="btn wit" href="#repertoire">Wat spelen we?</a>
       </div>
     </div>
@@ -476,12 +478,14 @@ footer p{margin:0 auto;max-width:none}
   function laadApi() {
     if (bezig) return;
     bezig = true;
+    document.getElementById('yt').loading = 'eager';
     window.onYouTubeIframeAPIReady = () => {
       yt = new YT.Player('yt', { events: {
         onReady: () => { apiKlaar = true; wachtrij.splice(0).forEach(f => f()); },
         onStateChange: e => {
           if (e.data === YT.PlayerState.PLAYING) gebruikerStop = false;
           if ((e.data === YT.PlayerState.PAUSED && !autoPauze) || e.data === YT.PlayerState.ENDED) gebruikerStop = true;
+          zetHoorKnop();
         }
       }});
     };
@@ -499,7 +503,7 @@ footer p{margin:0 auto;max-width:none}
       geluidKnop.hidden = false;
     });
   }
-  function zetGeluidAan() {
+  function zetGeluidAan(vanafHoorKnop) {
     metGeluid = true;
     geluidKnop.hidden = true;
     doe(() => {
@@ -512,7 +516,13 @@ footer p{margin:0 auto;max-width:none}
         const geweigerd = yt.isMuted() || st === YT.PlayerState.PAUSED || st === YT.PlayerState.CUED || st === -1;
         if (geweigerd) {
           metGeluid = false;
-          speelZonderGeluid();
+          if (vanafHoorKnop && !zichtbaar) {
+            yt.pauseVideo();
+            hoorMelding = 'Klik nog een keer voor geluid';
+            zetHoorKnop();
+          } else {
+            speelZonderGeluid();
+          }
         }
       }, 2500);
     });
@@ -520,13 +530,32 @@ footer p{margin:0 auto;max-width:none}
   // Zet iemand het geluid aan via de knoppen van YouTube zelf? Dan onze knop weghalen.
   setInterval(() => {
     if (apiKlaar && !geluidKnop.hidden && !yt.isMuted()) { metGeluid = true; geluidKnop.hidden = true; }
+    if (apiKlaar && speeltMetGeluid() !== hoorKnop.classList.contains('speelt')) zetHoorKnop();
   }, 1000);
 
-  geluidKnop.addEventListener('click', zetGeluidAan);
-  document.getElementById('hoor').addEventListener('click', () => {
-    document.getElementById('videos').scrollIntoView({ behavior: rustig ? 'auto' : 'smooth', block: 'center' });
-    zetGeluidAan();
+  // Knop "Hoor ons spelen!" op het openingsscherm: speelt de muziek af zonder
+  // naar de video te springen. Tijdens het spelen wordt het een pauzeknop.
+  const hoorKnop = document.getElementById('hoor');
+  const hoorTekst = document.getElementById('hoor-tekst');
+  let hoorMelding = null;
+  function speeltMetGeluid() {
+    return apiKlaar && !yt.isMuted() && [YT.PlayerState.PLAYING, YT.PlayerState.BUFFERING].includes(yt.getPlayerState());
+  }
+  function zetHoorKnop() {
+    const aan = speeltMetGeluid();
+    hoorKnop.classList.toggle('speelt', aan);
+    if (aan) hoorMelding = null;
+    hoorTekst.textContent = aan ? 'Muziek pauzeren' : (hoorMelding || 'Hoor ons spelen!');
+  }
+  geluidKnop.addEventListener('click', () => zetGeluidAan(false));
+  hoorKnop.addEventListener('click', () => {
+    if (speeltMetGeluid()) { yt.pauseVideo(); return; }
+    hoorMelding = 'Muziek wordt geladen...';
+    hoorTekst.textContent = hoorMelding;
+    zetGeluidAan(true);
   });
+  // Alvast voorladen zodra iemand de knop bijna aanklikt, zodat de muziek vlot start.
+  ['pointerenter', 'focus', 'touchstart'].forEach(t => hoorKnop.addEventListener(t, laadApi, { once: true, passive: true }));
 
   const videoKijker = new IntersectionObserver(([e]) => {
     zichtbaar = e.isIntersecting;
