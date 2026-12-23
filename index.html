@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LEUK! coverband</title>
-<meta name="claude:search" content="Website van LEUK!, een vrolijke coverband met vier muzikanten die speelt op bruiloften, feesten, in het café en op open dagen. Bezoekers lezen over de band, bekijken een video van een optreden, zoeken in het repertoire naar hun favoriete artiest en sturen een boekingsaanvraag die direct bij de band binnenkomt, waarna een feestelijk bevestigingsscherm met confetti verschijnt. Kleurrijk, speels ontwerp in de felle kleuren van het bandlogo: geel, blauw, roze, oranje en groen.">
+<meta name="claude:search" content="Website van LEUK!, een vrolijke coverband met vier muzikanten die speelt op bruiloften, feesten, in het café en op open dagen. Bezoekers lezen over de band, bekijken een video van een optreden die vanzelf begint te spelen, zoeken in het repertoire naar hun favoriete artiest en sturen een boekingsaanvraag die direct bij de band binnenkomt, waarna een feestelijk bevestigingsscherm met confetti verschijnt. Kleurrijk, speels ontwerp in de felle kleuren van het bandlogo: geel, blauw, roze, oranje en groen.">
 <meta name="description" content="LEUK! is de coverband voor je bruiloft, feest, café-avond of open dag. Meerstemmige zang, een breed repertoire en veel plezier. Boek ons!">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,6 +37,9 @@ p{margin:0 0 1em;max-width:62ch}
 .btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--zwart)}
 .btn.wit{background:#fff;color:var(--zwart)}
 .btn.geel{background:var(--geel);color:var(--zwart)}
+.btn.zwart{background:var(--zwart);color:#fff;box-shadow:5px 5px 0 var(--roze)}
+.btn.zwart:hover{box-shadow:7px 7px 0 var(--roze)}
+.btn svg{width:24px;height:24px;flex:none}
 
 /* navigatie */
 nav{position:sticky;top:0;z-index:20;background:var(--zwart);color:#fff;border-bottom:5px solid var(--geel)}
@@ -135,6 +138,8 @@ blockquote.wit{color:#fff}
 .video .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center}
 .speler{position:relative;border:6px solid #fff;border-radius:26px;overflow:hidden;aspect-ratio:16/9;background:#000;box-shadow:14px 14px 0 var(--oranje)}
 .speler iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.geluid{position:absolute;left:50%;bottom:clamp(12px,3vw,22px);translate:-50% 0;z-index:2;white-space:nowrap;animation:puls 1.6s ease-in-out infinite}
+@keyframes puls{50%{scale:1.07}}
 .vtitel{margin:20px 0 0;font-size:clamp(18px,2vw,22px)}
 .socials{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
 @media(max-width:760px){.video .wrap{grid-template-columns:1fr}}
@@ -217,6 +222,7 @@ footer p{margin:0 auto;max-width:none}
       <p class="lead">LEUK! is de coverband die van elk feest een feest maakt. Vier muzikanten, meerstemmige zang en een repertoire waar iedereen op meezingt. Van Bløf tot de Beatles, van Hazes tot Queen.</p>
       <div class="acties">
         <a class="btn" href="#boeken">Boek LEUK! voor je feest</a>
+        <button class="btn zwart" id="hoor" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Hoor ons spelen!</button>
         <a class="btn wit" href="#repertoire">Wat spelen we?</a>
       </div>
     </div>
@@ -323,7 +329,8 @@ footer p{margin:0 auto;max-width:none}
     </div>
     <div>
       <div class="speler">
-        <iframe src="https://www.youtube-nocookie.com/embed/Ym4JQU8qkFk?rel=0&amp;playsinline=1" title="LEUK! live bij de Grimhuysenpark Concerten" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <iframe id="yt" src="https://www.youtube-nocookie.com/embed/Ym4JQU8qkFk?rel=0&amp;playsinline=1&amp;enablejsapi=1" title="LEUK! live bij de Grimhuysenpark Concerten" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <button class="btn geluid" id="geluid" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Zet het geluid aan</button>
       </div>
       <p class="vtitel"><b>Live bij de Grimhuysenpark Concerten</b> (2022)</p>
     </div>
@@ -457,6 +464,82 @@ footer p{margin:0 auto;max-width:none}
   const quotes = ['Ja, maar jullie zijn echt leuk','Wat hebben jullie een gevarieerd repertoire','Je kunt ook zien dat jullie veel lol hebben met elkaar','Knap hoe jullie zo veel nummers meerstemmig doen'];
   const qk = [['var(--geel)',''],['var(--blauw)','wit'],['var(--oranje)',''],['var(--roze)','wit']];
   document.getElementById('quotes').innerHTML = quotes.map((q,i) => `<blockquote class="${qk[i][1]}" style="--k:${qk[i][0]}">&ldquo;${esc(q)}&rdquo;</blockquote>`).join('');
+
+  // Video: start vanzelf zonder geluid zodra hij in beeld komt (browsers staan
+  // geluid pas toe na een klik). "Zet het geluid aan" en "Hoor ons spelen!" zetten het geluid aan.
+  const vakSpeler = document.querySelector('.speler');
+  const geluidKnop = document.getElementById('geluid');
+  const rustig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let yt = null, apiKlaar = false, bezig = false, wachtrij = [];
+  let zichtbaar = false, metGeluid = false, gebruikerStop = false, autoPauze = false;
+
+  function laadApi() {
+    if (bezig) return;
+    bezig = true;
+    window.onYouTubeIframeAPIReady = () => {
+      yt = new YT.Player('yt', { events: {
+        onReady: () => { apiKlaar = true; wachtrij.splice(0).forEach(f => f()); },
+        onStateChange: e => {
+          if (e.data === YT.PlayerState.PLAYING) gebruikerStop = false;
+          if ((e.data === YT.PlayerState.PAUSED && !autoPauze) || e.data === YT.PlayerState.ENDED) gebruikerStop = true;
+        }
+      }});
+    };
+    const s = document.createElement('script');
+    s.src = 'https://www.youtube.com/iframe_api';
+    document.head.append(s);
+  }
+  function doe(f) { if (apiKlaar) f(); else { wachtrij.push(f); laadApi(); } }
+
+  function speelZonderGeluid() {
+    doe(() => {
+      if (metGeluid) return;
+      yt.mute();
+      yt.playVideo();
+      geluidKnop.hidden = false;
+    });
+  }
+  function zetGeluidAan() {
+    metGeluid = true;
+    geluidKnop.hidden = true;
+    doe(() => {
+      yt.unMute();
+      yt.setVolume(100);
+      yt.playVideo();
+      // Weigert de browser het geluid toch? Dan zonder geluid spelen en de knop weer tonen.
+      setTimeout(() => {
+        const st = yt.getPlayerState();
+        const geweigerd = yt.isMuted() || st === YT.PlayerState.PAUSED || st === YT.PlayerState.CUED || st === -1;
+        if (geweigerd) {
+          metGeluid = false;
+          speelZonderGeluid();
+        }
+      }, 2500);
+    });
+  }
+  // Zet iemand het geluid aan via de knoppen van YouTube zelf? Dan onze knop weghalen.
+  setInterval(() => {
+    if (apiKlaar && !geluidKnop.hidden && !yt.isMuted()) { metGeluid = true; geluidKnop.hidden = true; }
+  }, 1000);
+
+  geluidKnop.addEventListener('click', zetGeluidAan);
+  document.getElementById('hoor').addEventListener('click', () => {
+    document.getElementById('videos').scrollIntoView({ behavior: rustig ? 'auto' : 'smooth', block: 'center' });
+    zetGeluidAan();
+  });
+
+  const videoKijker = new IntersectionObserver(([e]) => {
+    zichtbaar = e.isIntersecting;
+    if (zichtbaar) {
+      laadApi();
+      if (!rustig && !metGeluid && !gebruikerStop) speelZonderGeluid();
+    } else if (apiKlaar && !metGeluid && [YT.PlayerState.PLAYING, YT.PlayerState.BUFFERING].includes(yt.getPlayerState())) {
+      autoPauze = true;
+      yt.pauseVideo();
+      setTimeout(() => autoPauze = false, 800);
+    }
+  }, { threshold: 0.5 });
+  videoKijker.observe(vakSpeler);
 
   // Boekingsformulier: stuurt de aanvraag via Web3Forms naar info@leuk-band.nl,
   // of maakt (zonder sleutel, of als dat mislukt) een kant-en-klare e-mail.
