@@ -3,6 +3,8 @@
 De nieuwe website van coverband **LEUK!**: leuke gasten maken leuke muziek.
 Een vrolijke site in de kleuren van het logo, voor bruiloften, feesten, café-optredens en open dagen.
 
+Live op **https://band-leuk.nl**
+
 ## Wat staat waar?
 
 | Bestand of map | Wat is het? |
