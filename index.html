@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LEUK! coverband</title>
-<meta name="claude:search" content="Website van LEUK!, een vrolijke coverband met vier muzikanten die speelt op bruiloften, feesten, in het café en op open dagen. Bezoekers lezen over de band, bekijken video's van optredens in een ingebouwde speler, zoeken in het repertoire naar hun favoriete artiest en sturen een boekingsaanvraag die direct bij de band binnenkomt, waarna een feestelijk bevestigingsscherm met confetti verschijnt. Kleurrijk, speels ontwerp in de felle kleuren van het bandlogo: geel, blauw, roze, oranje en groen.">
+<meta name="claude:search" content="Website van LEUK!, een vrolijke coverband met vier muzikanten die speelt op bruiloften, feesten, in het café en op open dagen. Bezoekers lezen over de band, bekijken een video van een optreden, zoeken in het repertoire naar hun favoriete artiest en sturen een boekingsaanvraag die direct bij de band binnenkomt, waarna een feestelijk bevestigingsscherm met confetti verschijnt. Kleurrijk, speels ontwerp in de felle kleuren van het bandlogo: geel, blauw, roze, oranje en groen.">
 <meta name="description" content="LEUK! is de coverband voor je bruiloft, feest, café-avond of open dag. Meerstemmige zang, een breed repertoire en veel plezier. Boek ons!">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -131,31 +131,12 @@ blockquote.wit{color:#fff}
 
 /* video */
 .video{background:var(--zwart);color:#fff}
-.vgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);margin-top:30px;align-items:start}
+.video .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center}
 .speler{position:relative;border:6px solid #fff;border-radius:26px;overflow:hidden;aspect-ratio:16/9;background:#000;box-shadow:14px 14px 0 var(--oranje)}
 .speler iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.speler .start{all:unset;position:absolute;inset:0;cursor:pointer}
-.speler .start img{width:100%;height:100%;object-fit:cover}
-.play{position:absolute;inset:0;margin:auto;width:clamp(76px,10vw,110px);aspect-ratio:1;border-radius:50%;background:var(--roze);border:5px solid #fff;display:grid;place-items:center;transition:transform .2s;box-shadow:0 6px 24px rgba(0,0,0,.4)}
-.speler .start:hover .play,.speler .start:focus-visible .play{transform:scale(1.12) rotate(-8deg)}
-.speler .start:focus-visible{outline:4px solid var(--geel);outline-offset:-10px}
-.play svg{width:40%;margin-left:8%}
-.vtitel{margin:22px 0 4px;font-size:clamp(20px,2.4vw,26px)}
-.privacy{font-size:14px;opacity:.7;margin:0}
-.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
-.tabs button{min-height:44px;padding:0 18px;border:3px solid #fff;border-radius:999px;background:transparent;color:#fff;font:700 16px Rubik,sans-serif;cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--geel);color:var(--zwart);border-color:var(--geel)}
-.vlijst{list-style:none;margin:0;padding:0 6px 0 0;display:grid;gap:12px;max-height:min(560px,70vh);overflow-y:auto}
-.vlijst button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:128px minmax(0,1fr);gap:14px;align-items:center;width:100%;padding:8px;border-radius:16px;cursor:pointer;border:3px solid transparent;transition:background .15s}
-.vlijst button:hover{background:#2a2a2a}
-.vlijst button:focus-visible{border-color:var(--geel)}
-.vlijst button[aria-current=true]{background:#2a2a2a;border-color:var(--roze)}
-.vlijst img{width:128px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:2px solid #fff}
-.vlijst b{display:block;line-height:1.25}
-.vlijst small{font-size:14px;opacity:.7}
-.socials{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
-@media(max-width:860px){.vgrid{grid-template-columns:1fr}.vlijst{max-height:none;overflow:visible}}
-@media(max-width:420px){.vlijst button{grid-template-columns:104px minmax(0,1fr)}.vlijst img{width:104px}}
+.vtitel{margin:20px 0 0;font-size:clamp(18px,2vw,22px)}
+.socials{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px}
+@media(max-width:760px){.video .wrap{grid-template-columns:1fr}}
 
 /* boeken */
 .boek{background:var(--groen);color:var(--zwart)}
@@ -324,32 +305,26 @@ footer p{margin:0 auto;max-width:none}
   <div class="wrap">
     <h2>Gehoord tijdens optredens</h2>
     <div class="qgrid" id="quotes"></div>
-    <p class="bn">Ook een aantal BN'ers gaf ons mooie complimenten. <a href="#videos" id="naar-bn">Bekijk hun filmpjes hieronder</a>.</p>
+    <p class="bn">Ook een aantal BN'ers gaf ons mooie complimenten. Bekijk ze op ons <a href="https://www.youtube.com/@leukband6974/videos">YouTube-kanaal</a>.</p>
   </div>
 </section>
 
 <section class="video band" id="videos">
   <div class="wrap">
-    <h2>Zien is geloven!</h2>
-    <p>Benieuwd hoe LEUK! klinkt? Kies een filmpje en druk op play. Kijk naar onze optredens of hoor wat bekende Nederlanders over ons te zeggen hebben.</p>
-    <div class="vgrid">
-      <div class="spelerkant">
-        <div class="speler" id="speler"></div>
-        <h3 class="vtitel" id="vtitel"></h3>
-        <p class="privacy">YouTube wordt pas geladen als je op play drukt.</p>
-      </div>
-      <div class="lijstkant">
-        <div class="tabs" role="tablist" aria-label="Soort filmpjes">
-          <button type="button" role="tab" id="tab-muziek" aria-selected="true" data-tab="muziek">Muziek</button>
-          <button type="button" role="tab" id="tab-bn" aria-selected="false" data-tab="bn">BN'ers over LEUK!</button>
-        </div>
-        <ul class="vlijst" id="vlijst" role="tabpanel" aria-labelledby="tab-muziek"></ul>
+    <div>
+      <h2>Zien is geloven!</h2>
+      <p>Benieuwd hoe LEUK! klinkt? Kijk hier ons nieuwste filmpje. Op ons YouTube-kanaal vind je nog veel meer optredens en de reacties van bekende Nederlanders. Volg ons ook op Instagram en Facebook voor de nieuwste foto's.</p>
+      <div class="socials">
+        <a class="btn" href="https://www.youtube.com/@leukband6974/videos">Meer video's op YouTube</a>
+        <a class="btn wit" href="https://www.instagram.com/leuk.band/">Instagram</a>
+        <a class="btn wit" href="https://www.facebook.com/leukband">Facebook</a>
       </div>
     </div>
-    <div class="socials">
-      <a class="btn" href="https://www.youtube.com/@leukband6974">Naar ons YouTube-kanaal</a>
-      <a class="btn wit" href="https://www.instagram.com/leuk.band/">Instagram</a>
-      <a class="btn wit" href="https://www.facebook.com/leukband">Facebook</a>
+    <div>
+      <div class="speler">
+        <iframe src="https://www.youtube-nocookie.com/embed/Ym4JQU8qkFk?rel=0&amp;playsinline=1" title="LEUK! live bij de Grimhuysenpark Concerten" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <p class="vtitel"><b>Live bij de Grimhuysenpark Concerten</b> (2022)</p>
     </div>
   </div>
 </section>
@@ -481,67 +456,6 @@ footer p{margin:0 auto;max-width:none}
   const quotes = ['Ja, maar jullie zijn echt leuk','Wat hebben jullie een gevarieerd repertoire','Je kunt ook zien dat jullie veel lol hebben met elkaar','Knap hoe jullie zo veel nummers meerstemmig doen'];
   const qk = [['var(--geel)',''],['var(--blauw)','wit'],['var(--oranje)',''],['var(--roze)','wit']];
   document.getElementById('quotes').innerHTML = quotes.map((q,i) => `<blockquote class="${qk[i][1]}" style="--k:${qk[i][0]}">&ldquo;${esc(q)}&rdquo;</blockquote>`).join('');
-
-  // Video's: speler met lijst. YouTube laadt pas na een klik op play.
-  const videos = {
-    muziek: [
-      ['Ym4JQU8qkFk', 'Live bij de Grimhuysenpark Concerten', 2022],
-      ['oQs1lo342D8', '"Weather with you"', null],
-      ['PztUr6qqUlU', '"Angels"', 2016],
-      ['a4f2EcBu85o', '"Daniel"', 2020],
-      ['aIDyteD8Fjk', 'Achtergrondmuziek bij de opening van de Biennale', 2018],
-      ['VSGhH5Frxfw', 'LEUK! demo', 2014],
-      ['_x-OC-IP1uI', 'Kerstdemo', 2015],
-      ['MeFOufZLBQA', 'Kerstdemo, korte versie', 2015]
-    ],
-    bn: [
-      ['HuiAJxmWNGU', 'Peter R. de Vries over LEUK!'],
-      ['a03SHkRFO4w', 'Tooske Ragas over LEUK!'],
-      ['TppmBQ4-raY', 'Geert Wilders over LEUK!'],
-      ['lFJBuDnWKTg', 'Jan Wolkers over LEUK!'],
-      ['gecQAS2BK-Y', 'Ivo Opstelten over LEUK!'],
-      ['99N0-WagHg0', 'Johan Cruijff over LEUK!'],
-      ['wlersuGKwTk', 'Rob Verlinden over LEUK!'],
-      ['kqBxtyPKvUY', 'Barrie Stevens over LEUK!']
-    ]
-  };
-  const speler = document.getElementById('speler');
-  const vtitel = document.getElementById('vtitel');
-  const vlijst = document.getElementById('vlijst');
-  const playSvg = '<span class="play"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M2 2l36 21L2 44z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/></svg></span>';
-  let tab = 'muziek', huidig = videos.muziek[0][0];
-
-  function zetVideo(id, titel, afspelen) {
-    huidig = id;
-    vtitel.textContent = titel;
-    if (afspelen) {
-      speler.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="${esc(titel)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
-    } else {
-      speler.innerHTML = `<button class="start" type="button" aria-label="Speel af: ${esc(titel)}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">${playSvg}</button>`;
-      speler.querySelector('.start').addEventListener('click', () => zetVideo(id, titel, true));
-    }
-    vlijst.querySelectorAll('button').forEach(b => b.setAttribute('aria-current', b.dataset.id === id));
-  }
-  function toonLijst(naam) {
-    tab = naam;
-    document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === naam));
-    vlijst.setAttribute('aria-labelledby', 'tab-' + naam);
-    vlijst.innerHTML = videos[naam].map(([id, titel, jaar]) => `
-      <li><button type="button" data-id="${id}" data-titel="${esc(titel)}" aria-current="${id === huidig}">
-        <img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy">
-        <span><b>${esc(titel)}</b>${jaar ? `<small>${jaar}</small>` : ''}</span>
-      </button></li>`).join('');
-  }
-  vlijst.addEventListener('click', e => {
-    const b = e.target.closest('button');
-    if (!b) return;
-    zetVideo(b.dataset.id, b.dataset.titel, true);
-    if (matchMedia('(max-width: 860px)').matches) speler.scrollIntoView({behavior: 'smooth', block: 'center'});
-  });
-  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => toonLijst(b.dataset.tab)));
-  document.getElementById('naar-bn').addEventListener('click', () => toonLijst('bn'));
-  toonLijst('muziek');
-  zetVideo(videos.muziek[0][0], videos.muziek[0][1], false);
 
   // Boekingsformulier: stuurt de aanvraag via Web3Forms naar info@leuk-band.nl,
   // of maakt (zonder sleutel, of als dat mislukt) een kant-en-klare e-mail.

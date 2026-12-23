@@ -19,7 +19,7 @@ Live op **https://band-leuk.nl**
 - Over ons en kennismaking met Marco, Mark, Jan-Hein en Frans
 - Repertoire met zoekvak en de knop "Verras me!"
 - Uitspraken van het publiek
-- Video's die op de site zelf afspelen (muziek en BN'ers over LEUK!), plus links naar YouTube, Instagram en Facebook
+- Het nieuwste YouTube-filmpje op de site zelf, plus links naar YouTube, Instagram en Facebook
 - Boekingsformulier met een feestelijk bevestigingsscherm
 
 ## Aanvragen direct in de mailbox ontvangen
